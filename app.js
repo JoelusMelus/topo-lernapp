@@ -144,6 +144,46 @@ function setLabels(on) {
 btnLabels.addEventListener('click', () => setLabels(!labelsOn));
 setLabels(false); // Standard: versteckt, Klick deckt einzeln auf
 
+// ── Lernmodus ────────────────────────────────────────────────
+let learnOn = false;
+const learnPanel = document.getElementById('learn-panel');
+const learnProgress = document.getElementById('learn-progress');
+const btnLernen = document.getElementById('btn-lernen');
+
+function updateLearnProgress() {
+  if (!learnOn) return;
+  const total = TERMS.filter(t => katEnabled[t.kat]).length;
+  let revealed = 0;
+  for (const id of revealedSet) if (katEnabled[byId[id].kat]) revealed++;
+  learnProgress.textContent = total > 0 && revealed >= total
+    ? `✔ Alle ${total} Begriffe aufgedeckt!`
+    : `Aufgedeckt: ${revealed} von ${total}`;
+}
+function setLearn(on) {
+  learnOn = on;
+  if (on) {
+    stopQuiz(); // Quiz und Lernmodus schließen sich aus
+    setLabels(false); // alle Begriffe verstecken
+    clearReveals();
+    btnLabels.disabled = true;
+    learnPanel.classList.remove('hidden');
+    btnLernen.textContent = 'Lernmodus: AN';
+    btnLernen.classList.add('active');
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      learnPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  } else {
+    learnPanel.classList.add('hidden');
+    btnLernen.textContent = 'Lernmodus: AUS';
+    btnLernen.classList.remove('active');
+    btnLabels.disabled = false;
+  }
+  updateLearnProgress();
+}
+btnLernen.addEventListener('click', () => setLearn(!learnOn));
+document.getElementById('btn-learn-hide').addEventListener('click', () => { clearReveals(); updateLearnProgress(); });
+document.getElementById('btn-learn-stop').addEventListener('click', () => setLearn(false));
+
 // ── Ebenen-UI ───────────────────────────────────────────────
 const katEnabled = {};
 const layerList = document.getElementById('layer-list');
@@ -157,6 +197,7 @@ for (const k of KATEGORIEN) {
   label.querySelector('input').addEventListener('change', e => {
     katEnabled[k.id] = e.target.checked;
     gKat[k.id].style.display = e.target.checked ? '' : 'none';
+    updateLearnProgress();
   });
 }
 document.getElementById('cb-borders').addEventListener('change', e => {
@@ -292,6 +333,7 @@ function updateScore() {
 function startQuiz(mode) {
   const pool = TERMS.filter(t => katEnabled[t.kat]);
   if (!pool.length) { alert('Bitte zuerst in der Seitenleiste mindestens eine Ebene aktivieren.'); return; }
+  if (learnOn) setLearn(false);
   stopQuiz();
   quiz = {
     mode, pool: shuffled(pool), idx: 0, target: null, lock: false,
@@ -390,6 +432,7 @@ gTerms.addEventListener('click', e => {
   }
   revealTerm(t);
   showInfo(t);
+  if (learnOn) updateLearnProgress();
 });
 
 document.getElementById('btn-quiz-a').addEventListener('click', () => startQuiz('a'));

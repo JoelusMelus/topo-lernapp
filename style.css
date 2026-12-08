@@ -33,6 +33,13 @@ main { flex: 1; display: flex; min-height: 0; }
 .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
 .layer-count { margin-left: auto; color: #999; font-size: 12px; }
 
+#learn-panel { border: 1px solid #2c7a4b; border-radius: 8px; padding: 10px; background: #eef8f0; }
+#learn-task { font-size: 13px; margin: 6px 0; color: #444; }
+#learn-progress { font-size: 15px; font-weight: 600; margin: 6px 0; }
+#learn-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+#learn-controls button { padding: 6px 10px; border-radius: 6px; border: 1px solid #999; background: #fff; cursor: pointer; font-size: 13px; }
+#learn-controls button:hover { background: #f0f0f0; }
+
 #quiz-panel { border: 1px solid #e8a13c; border-radius: 8px; padding: 10px; background: #fff8ec; }
 #quiz-task { font-size: 15px; font-weight: 600; margin: 6px 0; }
 #quiz-answer-row { display: flex; gap: 6px; margin: 8px 0; }
@@ -107,5 +114,5 @@ svg.labels-off .lbl.lbl-reveal { display: block; }
   .layer-row { padding: 8px 0; }
   .layer-row input { width: 20px; height: 20px; }
   #quiz-answer-row input { padding: 10px 8px; }
-  #quiz-answer-row button, #quiz-controls button { min-height: 40px; padding: 8px 12px; font-size: 14px; }
+  #quiz-answer-row button, #quiz-controls button, #learn-controls button { min-height: 40px; padding: 8px 12px; font-size: 14px; }
 }
