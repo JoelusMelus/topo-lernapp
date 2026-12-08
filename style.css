@@ -1,0 +1,111 @@
+/* Topo-Lernapp Amerika */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  height: 100dvh; /* iOS Safari: passt sich der dynamischen Toolbar an */
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: flex; flex-direction: column;
+  background: #f4f6f8; color: #222;
+}
+header {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 8px 14px; background: #1f3a5f; color: #fff;
+}
+header h1 { font-size: 18px; margin: 0; }
+#toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+#toolbar button {
+  padding: 6px 12px; border: 1px solid #46618a; border-radius: 6px;
+  background: #2c4a75; color: #fff; cursor: pointer; font-size: 13px;
+  touch-action: manipulation;
+}
+#toolbar button:hover { background: #3a5c8c; }
+#toolbar button.active { background: #e8a13c; border-color: #e8a13c; color: #222; }
+
+main { flex: 1; display: flex; min-height: 0; }
+#sidebar {
+  width: 280px; overflow-y: auto; padding: 12px;
+  background: #fff; border-right: 1px solid #ddd;
+}
+#sidebar section { margin-bottom: 18px; }
+#sidebar h2 { font-size: 14px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .05em; color: #555; }
+.layer-row { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 14px; cursor: pointer; }
+.layer-row input { cursor: pointer; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+.layer-count { margin-left: auto; color: #999; font-size: 12px; }
+
+#quiz-panel { border: 1px solid #e8a13c; border-radius: 8px; padding: 10px; background: #fff8ec; }
+#quiz-task { font-size: 15px; font-weight: 600; margin: 6px 0; }
+#quiz-answer-row { display: flex; gap: 6px; margin: 8px 0; }
+#quiz-answer-row input { flex: 1; padding: 6px 8px; border: 1px solid #bbb; border-radius: 6px; font-size: 16px; }
+#quiz-answer-row button { padding: 6px 10px; border-radius: 6px; border: 1px solid #999; background: #eee; cursor: pointer; }
+#quiz-feedback { min-height: 22px; font-size: 14px; font-weight: 600; margin: 6px 0; }
+#quiz-feedback.ok { color: #1c7c33; }
+#quiz-feedback.bad { color: #b3261e; }
+#quiz-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+#quiz-controls button { padding: 6px 10px; border-radius: 6px; border: 1px solid #999; background: #fff; cursor: pointer; font-size: 13px; }
+#quiz-controls button:hover { background: #f0f0f0; }
+#quiz-score { margin-top: 8px; font-size: 13px; color: #555; }
+
+#info-content { font-size: 14px; line-height: 1.45; }
+#info-content .info-kat { display: inline-flex; align-items: center; gap: 6px; color: #555; }
+
+#map-wrap { flex: 1; min-width: 0; background: #a8c8e8; }
+#map {
+  width: 100%; height: 100%; display: block; cursor: grab;
+  touch-action: none; /* Drag/Pinch auf der Karte statt Page-Scroll */
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+}
+#map.dragging { cursor: grabbing; }
+
+/* SVG-Basiskarte */
+.ocean { fill: #a8c8e8; }
+.land { fill: #efe9db; stroke: #b3a888; stroke-width: 0.7; }
+.borders path { fill: none; stroke: #c2b795; stroke-width: 0.5; }
+
+/* Begriffe */
+.term { cursor: pointer; }
+.term .shape { fill: none; }
+.term .hit { fill: none; stroke: transparent; stroke-width: 12; pointer-events: stroke; }
+.term .dotshape { stroke: #fff; stroke-width: 1; }
+.lbl {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round;
+  pointer-events: none; user-select: none;
+}
+svg.labels-off .lbl { display: none; }
+svg.labels-off .lbl.lbl-reveal { display: block; }
+.lbl-staat { font-size: 15px; font-weight: 700; }
+.lbl-hl { font-size: 10px; }
+.lbl-stadt { font-size: 10px; }
+.lbl-meer { font-style: italic; }
+.lbl-insel, .lbl-halbinsel { font-style: italic; }
+.hl-star { fill: #ffd23c; stroke: #7a5b00; stroke-width: 0.8; }
+
+/* Quiz-Highlight */
+.term.quiz-target .shape, .term.quiz-target .dotshape {
+  stroke: #e83b3b !important; animation: pulse 1s infinite alternate;
+}
+@keyframes pulse { from { opacity: 1; } to { opacity: 0.35; } }
+.term.quiz-correct .shape, .term.quiz-correct .dotshape { stroke: #1c7c33 !important; }
+
+.hidden { display: none !important; }
+
+/* ── Mobile (iPhone/Safari) ───────────────────────────────── */
+@media (max-width: 768px) {
+  header { padding: calc(8px + env(safe-area-inset-top)) 10px 8px; gap: 8px; }
+  header h1 { font-size: 16px; flex: 1 1 100%; }
+  #toolbar { width: 100%; }
+  #toolbar button { flex: 1 1 auto; min-height: 40px; padding: 8px 10px; }
+  main { flex-direction: column; }
+  #map-wrap { order: 1; flex: none; height: 50vh; height: 50dvh; }
+  #sidebar {
+    order: 2; width: 100%; flex: 1 1 auto;
+    border-right: none; border-top: 1px solid #ddd;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+  .layer-row { padding: 8px 0; }
+  .layer-row input { width: 20px; height: 20px; }
+  #quiz-answer-row input { padding: 10px 8px; }
+  #quiz-answer-row button, #quiz-controls button { min-height: 40px; padding: 8px 12px; font-size: 14px; }
+}

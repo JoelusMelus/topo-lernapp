@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Topo Amerika">
+  <title>Topografische Begriffe Amerika – Lernapp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Topografische Begriffe Amerika</h1>
+    <div id="toolbar">
+      <button id="btn-labels" title="Alle Namen ein-/ausblenden">Namen: AN</button>
+      <button id="btn-quiz-a">Quiz A: Finde den Begriff</button>
+      <button id="btn-quiz-b">Quiz B: Wie heißt das?</button>
+      <button id="btn-reset">Ansicht zurücksetzen</button>
+    </div>
+  </header>
+  <main>
+    <aside id="sidebar">
+      <section>
+        <h2>Ebenen</h2>
+        <div id="layer-list"></div>
+        <label class="layer-row">
+          <input type="checkbox" id="cb-borders" checked>
+          <span class="dot" style="background:#c8bfa8"></span> Landesgrenzen
+        </label>
+      </section>
+      <section id="quiz-panel" class="hidden">
+        <h2 id="quiz-title">Quiz</h2>
+        <p id="quiz-task"></p>
+        <div id="quiz-answer-row" class="hidden">
+          <input id="quiz-input" type="text" placeholder="Name eingeben &amp; Enter" autocomplete="off">
+          <button id="btn-check">Prüfen</button>
+        </div>
+        <div id="quiz-feedback"></div>
+        <div id="quiz-controls">
+          <button id="btn-next">Neue Frage</button>
+          <button id="btn-reveal">Aufdecken</button>
+          <button id="btn-stop">Quiz beenden</button>
+        </div>
+        <div id="quiz-score"></div>
+      </section>
+      <section>
+        <h2>Info</h2>
+        <div id="info-content">Namen sind standardmäßig versteckt.<br>Klick auf einen Punkt deckt den Namen auf – 2. Klick verbirgt ihn wieder.<br>„Namen: AUS/AN“ zeigt/verbirgt alle auf einmal.<br>Karte: Ziehen = verschieben, Mausrad oder Pinch (2 Finger) = Zoom.</div>
+      </section>
+    </aside>
+    <div id="map-wrap">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </main>
+  <script src="map-data.js"></script>
+  <script src="terms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
